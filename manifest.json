@@ -1,6 +1,6 @@
 {
-  "name": "Viperline",
-  "short_name": "Viperline",
+  "name": "Neon Viper",
+  "short_name": "Neon Viper",
   "description": "A modern Snake game with skins, power-ups, obstacle arenas and a daily challenge.",
   "start_url": "./",
   "scope": "./",
