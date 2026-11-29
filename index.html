@@ -119,6 +119,9 @@ html body{padding-top:calc(env(safe-area-inset-top,0px) + 50px)}
 #loadPct{font-size:14px;font-weight:700;color:#ffd166;letter-spacing:1px}
 #loadMsg{font-size:12px;opacity:.65;min-height:16px}
 </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1520">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 
@@ -775,14 +778,29 @@ function openPause(){
 function closePause(){pm.style.display='none';pmOpen=false;if(state==='paused')resume();}
 function showMenu(){reset();state='menu';refreshMenu();menuEl.style.display='flex';}
 function quitToMenu(){pm.style.display='none';pmOpen=false;saveStats();showMenu();}
-// Android back button (called from the app wrapper): pause instead of leaving mid-run
+// Back button (Android app wrapper or installed web app)
+const exitC=document.createElement('div');
+exitC.style.cssText='position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(5,12,18,.82)';
+exitC.innerHTML='<div style="background:#12232d;border:1px solid #2c4a5a;border-radius:16px;padding:22px;width:min(300px,86vw);text-align:center;color:#e8f1e4;font:600 17px system-ui,sans-serif">Are you sure you want to exit?<div style="display:flex;gap:10px;margin-top:18px"><button id="exNo" style="flex:1;padding:12px;border-radius:12px;border:1px solid #2c4a5a;background:#17303d;color:#e8f1e4;font:600 15px system-ui">No</button><button id="exYes" style="flex:1;padding:12px;border-radius:12px;border:0;background:#9be564;color:#10202a;font:700 15px system-ui">Yes</button></div></div>';
+document.body.appendChild(exitC);
+let exiting=false;
+const hideExit=()=>{exitC.style.display='none';};
+$('exNo').onclick=hideExit;
+$('exYes').onclick=()=>{hideExit();exiting=true;if(window.AndroidApp&&AndroidApp.exit)AndroidApp.exit();else history.back();};
 window.onBackPress=function(){
+  if(exitC.style.display==='flex'){hideExit();return true;}
   if(pmOpen){closePause();return true;}
   if(state==='play'||state==='ready'){openPause();return true;}
   if(state==='over'){showMenu();return true;}
   if(state==='count'||state==='level')return true;
-  return false;   // on the main menu: let the app close
+  exitC.style.display='flex';return true;   // main menu: ask before leaving
 };
+// installed web app (Play Store build): Back goes through the same handler
+if(matchMedia('(display-mode: standalone)').matches||document.referrer.indexOf('android-app://')===0){
+  history.pushState({g:1},'');
+  addEventListener('popstate',()=>{if(exiting){history.back();return;}history.pushState({g:1},'');window.onBackPress();});
+}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 function burst(px,py,color,n,sp){
   sp=sp||3;
   for(let i=0;i<n;i++){const a=Math.random()*6.283,s=1+Math.random()*sp,c=Array.isArray(color)?color[Math.floor(Math.random()*color.length)]:color;
