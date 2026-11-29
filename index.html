@@ -775,6 +775,14 @@ function openPause(){
 function closePause(){pm.style.display='none';pmOpen=false;if(state==='paused')resume();}
 function showMenu(){reset();state='menu';refreshMenu();menuEl.style.display='flex';}
 function quitToMenu(){pm.style.display='none';pmOpen=false;saveStats();showMenu();}
+// Android back button (called from the app wrapper): pause instead of leaving mid-run
+window.onBackPress=function(){
+  if(pmOpen){closePause();return true;}
+  if(state==='play'||state==='ready'){openPause();return true;}
+  if(state==='over'){showMenu();return true;}
+  if(state==='count'||state==='level')return true;
+  return false;   // on the main menu: let the app close
+};
 function burst(px,py,color,n,sp){
   sp=sp||3;
   for(let i=0;i<n;i++){const a=Math.random()*6.283,s=1+Math.random()*sp,c=Array.isArray(color)?color[Math.floor(Math.random()*color.length)]:color;
