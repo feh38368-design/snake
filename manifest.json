@@ -1,6 +1,6 @@
 {
-  "name": "Snake",
-  "short_name": "Snake",
+  "name": "Viperline",
+  "short_name": "Viperline",
   "description": "A modern Snake game with skins, power-ups, obstacle arenas and a daily challenge.",
   "start_url": "./",
   "scope": "./",
