@@ -135,7 +135,7 @@ html body #pad button:active{background:rgba(0,229,255,.35);box-shadow:0 0 22px 
 @keyframes line{to{width:190px}}
 #splash{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 40%,#16303a,#0a1118);transition:opacity .5s}
 #splash.hide{opacity:0;pointer-events:none}
-#splash svg{width:150px;height:150px;overflow:visible}
+#splash svg{width:190px;height:190px;overflow:visible}
 #splash .path{stroke-dasharray:420;stroke-dashoffset:420}
 #splash.go .path{animation:draw 1s .1s ease-out forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -167,13 +167,8 @@ html body #pad button:active{background:rgba(0,229,255,.35);box-shadow:0 0 22px 
 @keyframes slither{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-5px)}}
 #splash.ready .bar,#splash.ready #loadPct,#splash.ready #loadMsg{display:none}
 #splash.ready{cursor:pointer}
-#splash svg.nvLogo{width:150px;height:150px;overflow:hidden;border-radius:34px;display:block;box-shadow:0 0 44px rgba(39,200,255,.45),0 8px 28px rgba(0,0,0,.5);opacity:0;animation:none!important;transform:none!important}
-#splash.go svg.nvLogo{animation:nvFade .6s .1s ease-out forwards!important}
-@keyframes nvFade{to{opacity:1}}
-.nvSnake{transform-box:view-box;transform-origin:200px 400px}
-#splash.go .nvSnake{animation:nvSway 3.4s .8s ease-in-out infinite}
-@keyframes nvSway{0%,100%{transform:rotate(-2.5deg) translateY(0)}50%{transform:rotate(2.5deg) translateY(-5px)}}
-@media (prefers-reduced-motion:reduce){#splash.go .nvSnake{animation:none}}
+#splash.go svg.vSnake{animation:tileFloat 3.2s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes tileFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.02)}}   /* the snake bends itself (script below); the picture no longer sways as one piece */
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b1520">
@@ -247,7 +242,32 @@ html body #pad button:active{background:rgba(0,229,255,.35);box-shadow:0 0 22px 
 </div>
 
 <div id="splash">
-  <svg class="nvLogo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">  <defs>    <radialGradient id="nvbg" cx="50%" cy="42%" r="75%">      <stop offset="0" stop-color="#14465a"/><stop offset=".55" stop-color="#0b2433"/><stop offset="1" stop-color="#050f18"/>    </radialGradient>    <linearGradient id="nvbody" x1="0" y1="1" x2="1" y2="0">      <stop offset="0" stop-color="#0b8fd0"/><stop offset=".55" stop-color="#2fd0ff"/><stop offset="1" stop-color="#9ff6ff"/>    </linearGradient>    <radialGradient id="nvhead" cx="40%" cy="35%" r="75%">      <stop offset="0" stop-color="#bff9ff"/><stop offset=".5" stop-color="#37d3ff"/><stop offset="1" stop-color="#0a86c4"/>    </radialGradient>    <filter id="nvglow" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><feGaussianBlur stdDeviation="14"/></filter>    <path id="nvp" d="M165 392 C335 392 372 305 262 272 C152 240 150 178 262 150"/>  </defs>  <rect width="512" height="512" rx="112" fill="url(#nvbg)"/>  <g opacity=".12" stroke="#7df0ff" stroke-width="1">    <path d="M0 128H512M0 256H512M0 384H512M128 0V512M256 0V512M384 0V512"/>  </g><g class="nvSnake">    <use href="#nvp" fill="none" stroke="#27c8ff" stroke-width="64" stroke-linecap="round" opacity=".55" filter="url(#nvglow)"/>    <use href="#nvp" fill="none" stroke="#06314d" stroke-width="70" stroke-linecap="round"/>    <use href="#nvp" fill="none" stroke="url(#nvbody)" stroke-width="58" stroke-linecap="round"/>    <use href="#nvp" fill="none" stroke="#04456b" stroke-opacity=".38" stroke-width="58" stroke-dasharray="5 17"/>    <use href="#nvp" fill="none" stroke="#ffffff" stroke-opacity=".38" stroke-width="9" stroke-linecap="round" transform="translate(-5,-12)"/>    <g stroke="#ff4d5e" stroke-width="7" stroke-linecap="round" fill="none">    <path d="M318 142 L356 132 M356 132 L376 114 M356 132 L378 140"/>  </g>    <g transform="translate(262 150) rotate(-14)">    <ellipse cx="6" cy="0" rx="50" ry="40" fill="#06314d"/>    <ellipse cx="6" cy="0" rx="44" ry="34" fill="url(#nvhead)"/>    <ellipse cx="14" cy="-20" rx="9" ry="8" fill="#ffd23f"/><ellipse cx="14" cy="20" rx="9" ry="8" fill="#ffd23f"/>    <ellipse cx="16" cy="-20" rx="3" ry="7" fill="#10202a"/><ellipse cx="16" cy="20" rx="3" ry="7" fill="#10202a"/>    <circle cx="11" cy="-23" r="2.2" fill="#fff"/><circle cx="11" cy="17" r="2.2" fill="#fff"/>    <circle cx="44" cy="-6" r="2.6" fill="#06496b"/><circle cx="44" cy="6" r="2.6" fill="#06496b"/>  </g></g></svg>
+  <svg class="vSnake" viewBox="-6 -6 172 172">
+    <defs>
+      <linearGradient id="sg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0b8fc7"/><stop offset=".55" stop-color="#3fd0f2"/><stop offset="1" stop-color="#9bf5ff"/></linearGradient>
+      <radialGradient id="hg" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#c4faff"/><stop offset=".6" stop-color="#4fd6f5"/><stop offset="1" stop-color="#1a9ad0"/></radialGradient>
+      <linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10303f"/><stop offset="1" stop-color="#061620"/></linearGradient>
+      <clipPath id="tclip"><rect x="0" y="0" width="160" height="160" rx="36"/></clipPath>
+    </defs>
+    <g class="tile">
+      <rect x="0" y="0" width="160" height="160" rx="36" fill="url(#tg)"/>
+      <g clip-path="url(#tclip)" stroke="#2a6a80" stroke-opacity=".35" stroke-width=".8"><path d="M40 0V160M80 0V160M120 0V160M0 40H160M0 80H160M0 120H160"/></g>
+      <rect x=".5" y=".5" width="159" height="159" rx="35.5" fill="none" stroke="#7df0ff" stroke-opacity=".25"/>
+    </g>
+    <path class="path" d="M45 131 C 78 138 118 128 104 98 C 60 75 30 45 84 40" fill="none" stroke="#06496b" stroke-width="20" stroke-linecap="round"/>
+    <path class="path" d="M45 131 C 78 138 118 128 104 98 C 60 75 30 45 84 40" fill="none" stroke="url(#sg)" stroke-width="15" stroke-linecap="round"/>
+    <path class="scales" d="M45 131 C 78 138 118 128 104 98 C 60 75 30 45 84 40" fill="none" stroke="#0a6d99" stroke-opacity=".5" stroke-width="13" stroke-dasharray="1.6 7.4"/>
+    <path class="path" d="M45 131 C 78 138 118 128 104 98 C 60 75 30 45 84 40" fill="none" stroke="#e6fdff" stroke-opacity=".38" stroke-width="2.6" stroke-linecap="round" transform="translate(-2.2 -2.2)"/>
+    <g class="pop"><g id="vHead" transform="translate(84 40) rotate(60)">
+      <path class="tongue" d="M0 -13 L0 -22 M0 -22 L-3 -27 M0 -22 L3 -27" fill="none" stroke="#ff4d6a" stroke-width="1.8" stroke-linecap="round"/>
+      <ellipse cx="0" cy="0" rx="12" ry="14" fill="#06496b"/>
+      <ellipse cx="0" cy="0" rx="10.2" ry="12.3" fill="url(#hg)"/>
+      <ellipse cx="-6" cy="-3.5" rx="3.7" ry="4.1" fill="#ffd23f"/><ellipse cx="6" cy="-3.5" rx="3.7" ry="4.1" fill="#ffd23f"/>
+      <ellipse cx="-6" cy="-3.5" rx="1.1" ry="3.1" fill="#10202a"/><ellipse cx="6" cy="-3.5" rx="1.1" ry="3.1" fill="#10202a"/>
+      <circle cx="-5" cy="-5.2" r=".9" fill="#fff"/><circle cx="7" cy="-5.2" r=".9" fill="#fff"/>
+      <circle cx="-2.2" cy="-10.2" r=".9" fill="#06496b"/><circle cx="2.2" cy="-10.2" r=".9" fill="#06496b"/>
+    </g></g>
+  </svg>
   <h1>NEON VIPER</h1><span class="badge">BETA v1.8</span>
   <div class="bar"><i id="loadBar"></i></div>
   <div id="loadPct">0%</div>
@@ -1778,6 +1798,32 @@ requestAnimationFrame(frame);
 (function(){const c=$('prevC');let last=0;
   function lp(ts){requestAnimationFrame(lp);if(!c.offsetParent||ts-last<33)return;last=ts;try{drawPrev(prevIdx>=0?prevIdx:skinIdx(),ts/1000);}catch(e){}}
   requestAnimationFrame(lp);})();
+</script>
+<script>
+// Splash snake: a slow wave runs along the body from the tail to the head, over and over.
+(function(){
+  const sp=document.getElementById('splash'),sv=sp&&sp.querySelector('svg.vSnake');if(!sv)return;
+  const ps=sv.querySelectorAll('.path,.scales'),hd=document.getElementById('vHead');
+  const calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const S1=[[45,131],[78,138],[118,128],[104,98]],S2=[[104,98],[60,75],[30,45],[84,40]];
+  function at(u){const S=u<.5?S1:S2,t=u<.5?u*2:(u-.5)*2,m=1-t;
+    const x=m*m*m*S[0][0]+3*m*m*t*S[1][0]+3*m*t*t*S[2][0]+t*t*t*S[3][0],y=m*m*m*S[0][1]+3*m*m*t*S[1][1]+3*m*t*t*S[2][1]+t*t*t*S[3][1];
+    let dx=3*m*m*(S[1][0]-S[0][0])+6*m*t*(S[2][0]-S[1][0])+3*t*t*(S[3][0]-S[2][0]),dy=3*m*m*(S[1][1]-S[0][1])+6*m*t*(S[2][1]-S[1][1])+3*t*t*(S[3][1]-S[2][1]);
+    const l=Math.hypot(dx,dy)||1;return{x:x,y:y,tx:dx/l,ty:dy/l};}
+  const N=56,W=2*Math.PI/2.8;   // one wave every 2.8 s
+  function frame(ts){
+    if(!sp.isConnected)return;requestAnimationFrame(frame);
+    const t=calm?0:ts/1000;let d='',last=null;
+    for(let i=0;i<=N;i++){const u=i/N,p=at(u),env=.35+.65*Math.sin(Math.PI*Math.min(1,u*.92+.08)),
+      o=4*env*Math.sin(2*Math.PI*1.35*u-W*t);   // minus t: the wave travels towards the head (increasing u)
+      const x=p.x-p.ty*o,y=p.y+p.tx*o;d+=(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2);last={x:x,y:y,p:p};}
+    ps.forEach(e=>e.setAttribute('d',d));
+    const pv=at((N-1)/N),ang=Math.atan2(last.p.tx,-last.p.ty)*180/Math.PI;
+    hd.setAttribute('transform','translate('+last.x.toFixed(2)+' '+last.y.toFixed(2)+') rotate('+ang.toFixed(1)+')');
+  }
+  ps.forEach(e=>e.setAttribute('stroke-linejoin','round'));
+  requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
