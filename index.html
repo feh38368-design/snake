@@ -456,7 +456,8 @@ function fast(el,fn){
 
 // ---------- splash ----------
 let seen=false;try{seen=!!localStorage.getItem('nvSeen');localStorage.setItem('nvSeen','1');}catch(e){}
-const INTRO_MS=seen?2200:3800;    // Wizzy Studios logo screen (shorter after the first launch)
+const INTRO_MS=4500;    // Wizzy Studios logo screen: always stays about 4.5 s (+1 s fade)
+let introDone=false;     // game music stays silent until the logo screen is gone and the loading screen shows
 const LOAD_MS=seen?6500:9500;     // loading screen length in ms - first launch 8 s, later launches 2.5 s
 const LOAD_MSGS=[[0,'Waking up the snake…'],[12,'Planting the grass…'],[26,'Painting the arenas…'],[40,'Arming the bombs…'],
   [54,'Polishing golden apples…'],[68,'Teaching the snake to turn…'],[82,'Tuning the sound…'],[94,'Almost there…']];
@@ -484,7 +485,7 @@ setTimeout(()=>{
   madeEl.classList.add('out');                       // logo fades away first
   setTimeout(()=>{
     madeEl.classList.add('hide');setTimeout(()=>madeEl.remove(),700);   // then loading screen shows
-    splash.classList.add('go');loadStart=performance.now();requestAnimationFrame(loadTick);
+    splash.classList.add('go');introDone=true;loadStart=performance.now();requestAnimationFrame(loadTick);
   },1000);
 },INTRO_MS);
 
@@ -1623,7 +1624,7 @@ function musicStop(){
   mus.master=null;mus.echoIn=null;
 }
 function musicSync(){
-  const ok=!!audio&&audio.state==='running'&&opts.sound&&opts.music&&!away&&!document.hidden&&state!=='paused'&&!pmOpen;
+  const ok=introDone&&!!audio&&audio.state==='running'&&opts.sound&&opts.music&&!away&&!document.hidden&&state!=='paused'&&!pmOpen;
   const trk=(state==='menu'||state==='over')?'menu':(opts.diff===2&&!daily?'hard':'play');
   if(mus.on&&(!ok||mus.track!==trk))musicStop();
   if(ok&&!mus.on)musicStart(trk);
