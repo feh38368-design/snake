@@ -92,6 +92,7 @@ html body #pad button:active{background:rgba(0,229,255,.35);box-shadow:0 0 22px 
 .lnk{flex:1;padding:12px 0;border-radius:12px;border:1px solid #2c4a5a;background:transparent;color:#cfe0d8;font-size:14px}
 .lnk{border-color:#3fe6ff;color:#d9fbff;background:rgba(63,230,255,.06);font-weight:600;letter-spacing:.3px;box-shadow:0 0 8px rgba(63,230,255,.28),inset 0 0 8px rgba(63,230,255,.10);text-shadow:0 0 6px rgba(63,230,255,.55);transition:box-shadow .15s,transform .1s}
 .lnk:active{transform:scale(.97);box-shadow:0 0 14px rgba(63,230,255,.6),inset 0 0 12px rgba(63,230,255,.22)}
+.lnk .bi{width:1.05em;height:1.05em;vertical-align:-.15em;filter:drop-shadow(0 0 4px rgba(63,230,255,.7))}
 .lnk.on{background:#17303d;border-color:#9be564;color:#fff}
 /* unlocked-skin badge replaces the plain check mark */
 .bdg{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;margin-right:4px;border-radius:50%;background:#9be564;color:#10202a;font-size:9px;font-weight:900;line-height:1;vertical-align:-2px}
@@ -323,7 +324,7 @@ html body #pad button:active{background:rgba(0,229,255,.35);box-shadow:0 0 22px 
     <div class="links">
       <button class="lnk" id="bSet">⚙ Settings</button>
       <button class="lnk" id="bHow">? How to play</button>
-      <button class="lnk" id="bStat">📊 Stats</button>
+      <button class="lnk" id="bStat"><svg class="bi" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13.5h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/><rect x="3" y="8" width="2.6" height="4.5" rx=".7" fill="currentColor"/><rect x="6.7" y="4" width="2.6" height="8.5" rx=".7" fill="currentColor"/><rect x="10.4" y="6.2" width="2.6" height="6.3" rx=".7" fill="currentColor"/></svg> Stats</button>
     </div>
     <div class="panel" id="pSet">
       <div class="sh">🎮 Gameplay</div>
